@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Учёт такси</title>
+<meta name="claude:search" content="Приложение для таксиста: учёт заказов Яндекса с комиссиями, заказов от борта, чаевых, личных и компенсируемых расходов. Считает доход за смену, доход в час, время работы и историю смен. Похоже на трекер заработка водителя.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Такси">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAD0UlEQVR4nO3dO24bMRSGUTnIBtJnY1mht5AFuXeVPoWAwLD86zEzJO9VzmktSxz6I0ce6PHy5/cJvvRt9QCoSxxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYPo++oBzPPz14+j7urt9f2ou6rMzkEkDiJxEImDSBxE4iASB5E4iMRB9PIc3/F24NXPozzBVdRn2DkKlnGqOqqHPEMcDNI+jsoLtPLY7tE+DsbpHUf9pVl/hFf0joOhGsfRZVF2Geel/+iVYDcvPHz6K264UNG3gy913Tl6/Rl6jfafrnE8as71yie4KvpRyzg6LsSOY24Zx6NmLuhn2jz6xdFxCZ61G3mzODbM7/ylfOURe/XRLA5m6hRHi23j5uM22jw6xcFkbeJotG3cfPQum0ebOJivRxztto2bY2ixefSIgyUaxNF02zhrvXk0iINVqsfRets467t5POGLfY6a8eJ/uQnWvOPNvG8wf0ecHYcsdpqZyLw4ZHGgOYlMekKqjGPNmc8ZcShjhAmzOjwOZYwzem6rX+dgobFx2DZGGzrDdg6igXHYNuYYN892DiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETNPoLhy/eIln0lc6/RXuoRx/X3Df/7aZF57zXaK6rH8dDbyc83XjjpvUZ7U+nnHNs+aKDgR1of/ltz1N057j9hX97y7fV98orsNdo7Dfzwlj0HfDmDN+9tw68cZfloB20/Yz/ZZ9sBfzrUh+5kz+9us3y0405M5Z5z7Jyv/V//+ZBeo33U2Dh2Hu22lbTq/L1ktEN7qrVzjDjUcdPXa7QbDI9j89HuWVLzN48lox1d0oydo9RqeBoTZnXSaeWeI/l4m/1L/+M9jN7/5492znqbdxGs/tXiFmZuw7OvkEpks/ln5zWXz0t9EXBBRUZb619ZShEHkTiIisax/6Q787Tda7T3KxoHFdSNY89i6vXfUM1t41Q5DpYrHUevV2X2Gu09Ssdxenzu1s51r9HetOarQzfY8KrMhXqNNmkTx9mdr+cuotdoLzWLg5mqP+dgIXEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcROIgEgeROIjEQSQOInEQiYNIHETiIBIHkTiIxEEkDiJxEImDSBxE4iASB5E4iMRBJA4icRCJg0gcRH8B53Q3dvL5snAAAAAASUVORK5CYII=">
+<style>
+:root{--bg:#f2f2f7;--card:#fff;--tx:#111;--mut:#6b6b73;--ac:#f5b800;--acx:#111;--ok:#1a9b4b;--bad:#d93a3a;--bd:#e3e3e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--tx:#f2f2f2;--mut:#98989f;--bd:#2c2c2e;--ok:#38c46a;--bad:#ff6b6b}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--tx:#f2f2f2;--mut:#98989f;--bd:#2c2c2e;--ok:#38c46a;--bad:#ff6b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.35 -apple-system,system-ui,"Helvetica Neue",Arial,sans-serif;max-width:560px;margin:0 auto;padding:12px 12px 40px}
+h1{font-size:22px;margin:6px 4px 10px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;padding:10px;border:0;border-radius:10px;background:var(--card);color:var(--tx);font-size:15px}
+.tabs button.on{background:var(--ac);color:var(--acx);font-weight:600}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)}
+.row:last-child{border:0}
+.row span:first-child{color:var(--mut)}
+.big{font-size:34px;font-weight:700}
+.sub{color:var(--mut);font-size:14px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.types button{padding:10px 6px;border-radius:10px;border:2px solid var(--bd);background:none;color:var(--tx);font-size:14px}
+.types button.on{border-color:var(--ac);background:var(--ac);color:var(--acx);font-weight:600}
+input{width:100%;padding:12px;font-size:18px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.btn{width:100%;padding:14px;border:0;border-radius:12px;font-size:17px;font-weight:600;background:var(--ac);color:var(--acx);margin-top:8px}
+.btn.gray{background:var(--bd);color:var(--tx)}
+.btn.red{background:var(--bad);color:#fff}
+.ent{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--bd);font-size:15px}
+.ent button{border:0;background:none;color:var(--bad);font-size:20px;padding:0 4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini{background:var(--bg);border-radius:10px;padding:10px}
+.mini b{display:block;font-size:19px}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+label{display:block;margin:10px 0 4px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<h1>🚕 Учёт такси</h1>
+<div class="tabs">
+<button id="t0" class="on" onclick="tab(0)">Смена</button>
+<button id="t1" onclick="tab(1)">История</button>
+<button id="t2" onclick="tab(2)">Настройки</button>
+</div>
+
+<div id="p0">
+ <div id="start" class="card" style="display:none">
+  <div class="sub">Смена не начата</div>
+  <button class="btn" onclick="startShift()">Начать смену</button>
+ </div>
+ <div id="work" style="display:none">
+  <div class="card">
+   <div class="types" id="types"></div>
+   <input id="amt" type="text" inputmode="decimal" placeholder="Сумма, ₽">
+   <div class="sub" id="hint" style="margin-top:6px"></div>
+   <button class="btn" onclick="addEntry()">Добавить</button>
+  </div>
+  <div class="card" id="sum"></div>
+  <div class="card"><b>Записи смены</b><div id="list"></div></div>
+  <div class="card">
+   <label>Время работы вручную, часов (необязательно)</label>
+   <input id="man" type="text" inputmode="decimal" placeholder="авто" onchange="setMan()">
+   <button class="btn red" onclick="endShift()">Завершить смену</button>
+  </div>
+ </div>
+</div>
+
+<div id="p1" style="display:none"><div id="hist"></div></div>
+
+<div id="p2" style="display:none">
+ <div class="card">
+  <label>Комиссия Яндекса, %</label><input id="sy" type="text" inputmode="decimal" onchange="saveSet()">
+  <label>Комиссия парка, %</label><input id="sp" type="text" inputmode="decimal" onchange="saveSet()">
+  <label>Удержание с остатка, %</label><input id="ss" type="text" inputmode="decimal" onchange="saveSet()">
+  <p class="sub">Заказ Яндекса: сумма × (1 − комиссия Яндекса − комиссия парка), затем минус удержание. Новые проценты действуют только на новые записи.</p>
+ </div>
+ <div class="card"><button class="btn red" onclick="wipe()" id="wipeb">Удалить все данные</button></div>
+</div>
+
+<script>
+var KEY='taxi_v1',S={set:{y:24,p:17,s:55},shifts:[]},type='ya',wipeArm=false;
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o&&o.set&&o.shifts)S=o}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var T={ya:'Заказ Яндекс',bd:'Заказ от борта',tip:'Чаевые',ex:'Личный расход',cp:'Компенсируемый расход'};
+var H={ya:'Введите сумму, списанную с пассажира',bd:'Доход полностью ваш',tip:'Чаевые полностью ваши',ex:'Еда, покупки и т.п. — вычитается из дохода',cp:'Мойка, зарядка — вам вернут, в доход не входит'};
+function $(i){return document.getElementById(i)}
+function fmt(n){return (Math.round(n*100)/100).toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽'}
+function cur(){return S.shifts.find(function(x){return !x.end})}
+function tab(n){for(var i=0;i<3;i++){$('p'+i).style.display=i==n?'':'none';$('t'+i).className=i==n?'on':''}
+ if(n==1)renderHist();if(n==2){$('sy').value=S.set.y;$('sp').value=S.set.p;$('ss').value=S.set.s}}
+function num(v){var x=parseFloat(String(v).replace(',','.').replace(/\s/g,''));return isNaN(x)?0:x}
+function startShift(){S.shifts.push({id:Date.now(),start:Date.now(),end:null,man:null,e:[]});save();render()}
+function endShift(){var s=cur();if(!s)return;if(!s.e.length&&!confirm('В смене нет записей. Завершить?'))return;s.end=Date.now();save();render();tab(1)}
+function setMan(){var s=cur();if(!s)return;var v=num($('man').value);s.man=v>0?v:null;save();render()}
+function addEntry(){var s=cur();if(!s)return;var a=num($('amt').value);if(a<=0){$('amt').focus();return}
+ var e={t:type,a:a,ts:Date.now()};
+ if(type=='ya'){e.inc=a*(1-(S.set.y+S.set.p)/100)*(1-S.set.s/100)}
+ s.e.push(e);$('amt').value='';save();render()}
+function delEntry(i){var s=cur();s.e.splice(i,1);save();render()}
+function calc(s){
+ var r={ya:0,yaGross:0,bd:0,tip:0,ex:0,cp:0,nYa:0,nBd:0};
+ s.e.forEach(function(e){
+  if(e.t=='ya'){r.ya+=e.inc;r.yaGross+=e.a;r.nYa++}
+  else if(e.t=='bd'){r.bd+=e.a;r.nBd++}
+  else if(e.t=='tip')r.tip+=e.a;
+  else if(e.t=='ex')r.ex+=e.a;
+  else r.cp+=e.a});
+ r.orders=r.nYa+r.nBd;
+ r.hours=s.man!=null?s.man:((s.end||Date.now())-s.start)/3600000;
+ r.income=r.ya+r.bd+r.tip;
+ r.net=r.income-r.ex;
+ r.perH=r.hours>0.01?r.net/r.hours:0;
+ r.perHg=r.hours>0.01?r.income/r.hours:0;
+ return r}
+function hm(h){var m=Math.round(h*60);return Math.floor(m/60)+' ч '+(m%60)+' мин'}
+function rows(r){
+ return [['Время работы',hm(r.hours)],['Заказов всего',r.orders+' (Яндекс '+r.nYa+', борт '+r.nBd+')'],
+ ['Списано с пассажиров (Яндекс)',fmt(r.yaGross)],['Доход с Яндекса',fmt(r.ya)],['Доход от борта',fmt(r.bd)],['Чаевые',fmt(r.tip)],
+ ['Доход до расходов',fmt(r.income)],['Личные расходы','− '+fmt(r.ex)],['Компенсируемые (вернут)',fmt(r.cp)],
+ ['Доход в час (до расходов)',fmt(r.perHg)],['Средний доход за заказ',fmt(r.orders?r.income/r.orders:0)]]
+ .map(function(x){return '<div class="row"><span>'+x[0]+'</span><span>'+x[1]+'</span></div>'}).join('')}
+function render(){
+ var s=cur();
+ $('start').style.display=s?'none':'';$('work').style.display=s?'':'none';
+ if(!s)return;
+ $('types').innerHTML=Object.keys(T).map(function(k){return '<button class="'+(k==type?'on':'')+'" onclick="setType(\''+k+'\')">'+T[k]+'</button>'}).join('');
+ $('hint').textContent=H[type];
+ var r=calc(s);
+ $('sum').innerHTML='<div class="sub">Чистый доход смены</div><div class="big '+(r.net>=0?'pos':'neg')+'">'+fmt(r.net)+'</div><div class="sub">'+fmt(r.perH)+' в час · '+hm(r.hours)+'</div><div style="margin-top:8px">'+rows(r)+'</div>';
+ $('list').innerHTML=s.e.length?s.e.map(function(e,i){return {i:i,e:e}}).reverse().map(function(o){var e=o.e,d=new Date(e.ts);
+  var tm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  var extra=e.t=='ya'?' → '+fmt(e.inc):'';
+  return '<div class="ent"><span>'+tm+' · '+T[e.t]+'<br><span class="sub">'+fmt(e.a)+extra+'</span></span><button onclick="delEntry('+o.i+')">×</button></div>'}).join(''):'<div class="sub" style="padding-top:6px">Пока пусто</div>';
+ if(document.activeElement!==$('man'))$('man').value=s.man!=null?s.man:''}
+function setType(k){type=k;render()}
+function renderHist(){
+ var done=S.shifts.filter(function(x){return x.end}).reverse();
+ if(!done.length){$('hist').innerHTML='<div class="card sub">Завершённых смен пока нет</div>';return}
+ var tot={net:0,h:0,inc:0,ex:0,cp:0};
+ var cards=done.map(function(s){var r=calc(s);tot.net+=r.net;tot.h+=r.hours;tot.inc+=r.income;tot.ex+=r.ex;tot.cp+=r.cp;
+  var d=new Date(s.start).toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'long'});
+  return '<div class="card"><b>'+d+'</b><div class="big '+(r.net>=0?'pos':'neg')+'" style="font-size:26px">'+fmt(r.net)+'</div><div class="sub">'+fmt(r.perH)+' в час</div><div style="margin-top:8px">'+rows(r)+'</div><button class="btn gray" onclick="delShift('+s.id+')">Удалить смену</button></div>'}).join('');
+ $('hist').innerHTML='<div class="card"><div class="sub">Итого за все смены ('+done.length+')</div><div class="big">'+fmt(tot.net)+'</div><div class="grid" style="margin-top:8px"><div class="mini">Часов<b>'+hm(tot.h)+'</b></div><div class="mini">В час<b>'+fmt(tot.h>0?tot.net/tot.h:0)+'</b></div><div class="mini">Расходы<b>'+fmt(tot.ex)+'</b></div><div class="mini">Компенсации<b>'+fmt(tot.cp)+'</b></div></div></div>'+cards}
+function delShift(id){if(!confirm('Удалить смену?'))return;S.shifts=S.shifts.filter(function(x){return x.id!=id});save();renderHist()}
+function saveSet(){S.set.y=num($('sy').value);S.set.p=num($('sp').value);S.set.s=num($('ss').value);save()}
+function wipe(){if(!wipeArm){wipeArm=true;$('wipeb').textContent='Нажмите ещё раз для удаления';return}
+ S={set:S.set,shifts:[]};save();wipeArm=false;$('wipeb').textContent='Удалить все данные';render();renderHist()}
+$('sy').value=S.set.y;$('sp').value=S.set.p;$('ss').value=S.set.s;
+render();
+setInterval(function(){if(cur()&&document.activeElement.tagName!=='INPUT')render()},30000);
+</script>
+</body>
+</html>
